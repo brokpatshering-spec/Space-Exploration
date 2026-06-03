@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Astronomy & The Universe</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+font-family:'Roboto Mono', monospace;
+overflow-x:hidden;
+}
+
+/* Stars Background */
+.stars{
+position:fixed;
+inset:0;
+z-index:-1;
+background:
+radial-gradient(circle at 20% 20%, white 1px, transparent 2px),
+radial-gradient(circle at 70% 40%, white 1px, transparent 2px),
+radial-gradient(circle at 40% 80%, white 1px, transparent 2px),
+radial-gradient(circle at 90% 10%, white 1px, transparent 2px);
+background-size:300px 300px;
+opacity:.25;
+}
+
+/* Scroll Animation */
+.reveal{
+opacity:0;
+transform:translateY(50px);
+transition:all .8s ease;
+}
+
+.reveal.active{
+opacity:1;
+transform:translateY(0);
+}
+</style>
+
+</head>
+
+<body class="bg-[#0B0F19] text-white">
+
+<div class="stars"></div>
+
+<!-- NAVBAR -->
+<nav class="fixed top-0 left-0 w-full z-50 bg-black/80 backdrop-blur-md border-b border-red-500/20">
+
+<div class="max-w-7xl mx-auto px-6">
+
+<div class="flex justify-between items-center h-20">
+
+<a href="index.html"
+class="text-red-500 text-xl md:text-2xl font-bold">
+SPACE EXPLORER
+</a>
+
+<button id="menuBtn"
+class="md:hidden text-red-500 text-3xl">
+☰
+</button>
+
+<ul class="hidden md:flex gap-8">
+
+<li>
+<a href="index.html"
+class="hover:text-red-500 transition">
+Home
+</a>
+</li>
+
+<li>
+<a href="missions_exploration.html"
+class="hover:text-red-500 transition">
+Missions
+</a>
+</li>
+
+<li>
+<a href="astronomy.html"
+class="text-red-500">
+Astronomy
+</a>
+</li>
+
+<li>
+<a href="astronauts.html"
+class="hover:text-red-500 transition">
+Astronauts
+</a>
+</li>
+
+<li>
+<a href="login.html"
+class="hover:text-red-500 transition">
+Login
+</a>
+</li>
+
+</ul>
+
+</div>
+
+<div id="mobileMenu"
+class="hidden md:hidden pb-4">
+
+<div class="flex flex-col gap-4">
+
+<a href="index.html">Home</a>
+<a href="missions_exploration.html">Missions</a>
+<a href="astronomy.html" class="text-red-500">Astronomy</a>
+<a href="astronauts.html">Astronauts</a>
+<a href="login.html">Login</a>
+
+</div>
+
+</div>
+
+</div>
+
+</nav>
+
+<!-- HERO -->
+<section class="relative h-[70vh] flex items-center justify-center text-center">
+
+<img
+src="universe.avif"
+alt="Universe"
+class="absolute inset-0 w-full h-full object-cover">
+
+<div class="absolute inset-0 bg-black/60"></div>
+
+<div class="relative z-10 px-6">
+
+<h1 class="text-4xl sm:text-5xl md:text-7xl font-bold mb-6">
+Astronomy & The Universe
+</h1>
+
+<p class="max-w-3xl mx-auto text-slate-200 text-lg">
+Exploring galaxies, stars, planets, and the mysteries of the cosmos.
+</p>
+
+</div>
+
+</section>
+
+<!-- SECTION 1 -->
+<section class="max-w-7xl mx-auto px-6 py-20">
+
+<div class="grid lg:grid-cols-2 gap-12 items-center reveal">
+
+<div>
+<img
+src="3.jpg"
+alt="Astronomy"
+class="w-full rounded-3xl shadow-2xl hover:scale-105 transition duration-500">
+</div>
+
+<div>
+
+<h2 class="text-3xl md:text-5xl font-bold text-red-500 mb-6">
+Introduction to Astronomy
+</h2>
+
+<p class="text-slate-300 leading-relaxed text-lg">
+Astronomy is the scientific study of objects and phenomena beyond Earth's atmosphere, including stars, planets, galaxies, and the vast universe itself.
+
+It is one of the oldest sciences, dating back to ancient civilizations that observed the night sky for navigation and timekeeping.
+
+Modern astronomy uses telescopes, satellites, and space probes to investigate distant regions of space and uncover the origins of the cosmos.
+
+One of the most significant discoveries is that the universe began approximately 13.8 billion years ago with the Big Bang and continues to expand today.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SECTION 2 -->
+<section class="max-w-7xl mx-auto px-6 pb-20">
+
+<div class="grid lg:grid-cols-2 gap-12 items-center reveal">
+
+<div class="lg:order-2">
+<img
+src="2.jpg"
+alt="Universe"
+class="w-full rounded-3xl shadow-2xl hover:scale-105 transition duration-500">
+</div>
+
+<div class="lg:order-1">
+
+<h2 class="text-3xl md:text-5xl font-bold text-red-500 mb-6">
+The Universe at a Glance
+</h2>
+
+<p class="text-slate-300 leading-relaxed text-lg">
+The universe is an immense expanse containing all matter, energy, space, and time.
+
+It includes billions of galaxies, each filled with stars, planets, nebulae, and other celestial objects.
+
+Our home galaxy, the Milky Way, is only one among countless others spread across the observable universe.
+
+Scientists believe much of the universe consists of dark matter and dark energy, mysterious components that continue to challenge our understanding of physics.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FACTS -->
+<section class="max-w-7xl mx-auto px-6 pb-20">
+
+<h2 class="text-3xl md:text-5xl font-bold text-center mb-12">
+Cosmic Facts
+</h2>
+
+<div class="grid md:grid-cols-3 gap-8">
+
+<div class="bg-slate-900/70 backdrop-blur-md border border-red-500/20 rounded-3xl p-8 hover:-translate-y-2 transition">
+
+<h3 class="text-red-500 text-2xl font-bold mb-4">
+13.8 Billion Years
+</h3>
+
+<p class="text-slate-300">
+Estimated age of the universe since the Big Bang.
+</p>
+
+</div>
+
+<div class="bg-slate-900/70 backdrop-blur-md border border-red-500/20 rounded-3xl p-8 hover:-translate-y-2 transition">
+
+<h3 class="text-red-500 text-2xl font-bold mb-4">
+100+ Billion Galaxies
+</h3>
+
+<p class="text-slate-300">
+The observable universe may contain hundreds of billions of galaxies.
+</p>
+
+</div>
+
+<div class="bg-slate-900/70 backdrop-blur-md border border-red-500/20 rounded-3xl p-8 hover:-translate-y-2 transition">
+
+<h3 class="text-red-500 text-2xl font-bold mb-4">
+Dark Energy
+</h3>
+
+<p class="text-slate-300">
+Believed to drive the accelerating expansion of the universe.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- QUOTE -->
+<section class="py-20 bg-black/30">
+
+<div class="max-w-4xl mx-auto text-center px-6">
+
+<h2 class="text-2xl md:text-4xl font-bold mb-8">
+"We are a way for the cosmos to know itself."
+</h2>
+
+<p class="text-slate-400">
+— Carl Sagan
+</p>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="border-t border-red-500/20 bg-black/50 text-center py-8 text-slate-400">
+© 2026 Space Exploration Project
+</footer>
+
+<script>
+const menuBtn = document.getElementById('menuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+
+menuBtn.addEventListener('click', () => {
+mobileMenu.classList.toggle('hidden');
+});
+
+const reveals = document.querySelectorAll('.reveal');
+
+window.addEventListener('scroll', () => {
+reveals.forEach(item => {
+const top = item.getBoundingClientRect().top;
+
+if(top < window.innerHeight - 100){
+item.classList.add('active');
+}
+});
+});
+</script>
+
+</body>
+</html>

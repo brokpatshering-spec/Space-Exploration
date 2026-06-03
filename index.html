@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Space Exploration Project</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+font-family:'Roboto Mono', monospace;
+overflow-x:hidden;
+}
+
+/* Star Background */
+.stars{
+position:fixed;
+inset:0;
+z-index:-1;
+background:
+radial-gradient(circle at 20% 20%, rgba(255,255,255,.9) 1px, transparent 2px),
+radial-gradient(circle at 70% 40%, rgba(255,255,255,.8) 1px, transparent 2px),
+radial-gradient(circle at 40% 80%, rgba(255,255,255,.9) 1px, transparent 2px),
+radial-gradient(circle at 90% 10%, rgba(255,255,255,.7) 1px, transparent 2px),
+radial-gradient(circle at 10% 60%, rgba(255,255,255,.8) 1px, transparent 2px);
+background-size:300px 300px;
+animation:twinkle 8s infinite linear;
+}
+
+@keyframes twinkle{
+0%,100%{opacity:.5}
+50%{opacity:1}
+}
+
+/* Solar System */
+.solar-wrapper{
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+}
+
+.solar-system{
+position:relative;
+width:800px;
+height:800px;
+transform-origin:center;
+}
+
+.sun{
+position:absolute;
+top:50%;
+left:50%;
+width:80px;
+height:80px;
+background:#facc15;
+border-radius:50%;
+transform:translate(-50%,-50%);
+box-shadow:0 0 50px #facc15;
+}
+
+.orbit{
+position:absolute;
+top:50%;
+left:50%;
+border:1px solid rgba(255,255,255,.12);
+border-radius:50%;
+transform:translate(-50%,-50%);
+}
+
+.planet{
+position:absolute;
+top:-8px;
+left:50%;
+transform:translateX(-50%);
+border-radius:50%;
+}
+
+.mercury-orbit{width:120px;height:120px;animation:spin 6s linear infinite;}
+.venus-orbit{width:180px;height:180px;animation:spin 10s linear infinite;}
+.earth-orbit{width:250px;height:250px;animation:spin 15s linear infinite;}
+.mars-orbit{width:320px;height:320px;animation:spin 20s linear infinite;}
+.jupiter-orbit{width:420px;height:420px;animation:spin 30s linear infinite;}
+.saturn-orbit{width:520px;height:520px;animation:spin 40s linear infinite;}
+.uranus-orbit{width:620px;height:620px;animation:spin 50s linear infinite;}
+.neptune-orbit{width:720px;height:720px;animation:spin 60s linear infinite;}
+
+.mercury{width:12px;height:12px;background:#9ca3af;}
+.venus{width:16px;height:16px;background:#d6a95d;}
+.earth{width:18px;height:18px;background:#3b82f6;}
+.mars{width:15px;height:15px;background:#ef4444;}
+.jupiter{width:32px;height:32px;background:#c08457;}
+.saturn{width:28px;height:28px;background:#eab308;}
+.uranus{width:22px;height:22px;background:#67e8f9;}
+.neptune{width:22px;height:22px;background:#2563eb;}
+
+@keyframes spin{
+from{
+transform:translate(-50%,-50%) rotate(0deg);
+}
+to{
+transform:translate(-50%,-50%) rotate(360deg);
+}
+}
+
+@media (max-width:1024px){
+.solar-system{
+transform:scale(.75);
+}
+}
+
+@media (max-width:768px){
+.solar-system{
+transform:scale(.5);
+}
+}
+
+@media (max-width:480px){
+.solar-system{
+transform:scale(.35);
+}
+}
+</style>
+</head>
+
+<body class="bg-slate-950 text-white">
+
+<div class="stars"></div>
+
+<!-- NAVBAR -->
+<nav class="fixed top-0 left-0 w-full z-50 bg-slate-900/70 backdrop-blur-md border-b border-cyan-500/20">
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6">
+
+<div class="flex items-center justify-between h-16 md:h-20">
+
+<a href="index.html"
+class="text-cyan-400 text-lg sm:text-xl md:text-2xl font-bold">
+SPACE EXPLORER
+</a>
+
+<button
+id="menuBtn"
+class="md:hidden text-cyan-400 text-3xl">
+☰
+</button>
+
+<ul class="hidden md:flex gap-8 font-medium">
+
+<li>
+<a href="index.html" class="text-cyan-400">
+Home
+</a>
+</li>
+
+<li>
+<a href="missions_exploration.html"
+class="hover:text-cyan-400 transition">
+Missions
+</a>
+</li>
+
+<li>
+<a href="astronomy.html"
+class="hover:text-cyan-400 transition">
+Astronomy
+</a>
+</li>
+
+<li>
+<a href="astronauts.html"
+class="hover:text-cyan-400 transition">
+Astronauts
+</a>
+</li>
+
+<li>
+<a href="login.html"
+class="hover:text-cyan-400 transition">
+Login
+</a>
+</li>
+
+</ul>
+
+</div>
+
+<div id="mobileMenu"
+class="hidden md:hidden pb-4">
+
+<div class="flex flex-col gap-4">
+
+<a href="index.html" class="text-cyan-400">Home</a>
+
+<a href="missions_exploration.html">Missions</a>
+
+<a href="astronomy.html">Astronomy</a>
+
+<a href="astronauts.html">Astronauts</a>
+
+<a href="login.html">Login</a>
+
+</div>
+
+</div>
+
+</div>
+
+</nav>
+
+<!-- HERO -->
+<section class="pt-32 md:pt-40 pb-16 px-4 text-center">
+
+<h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold leading-tight mb-6">
+Explore Our Solar System
+</h1>
+
+<p class="max-w-3xl mx-auto text-slate-300 text-base sm:text-lg md:text-xl mb-10">
+Journey through planets, missions, and discoveries that shape our understanding of the universe.
+</p>
+
+<div class="flex flex-col sm:flex-row justify-center gap-4">
+
+<a href="astronomy.html"
+class="w-full sm:w-auto px-8 py-4 bg-cyan-500 text-black rounded-xl font-bold hover:bg-cyan-400 transition">
+Explore Universe
+</a>
+
+<a href="missions_exploration.html"
+class="w-full sm:w-auto px-8 py-4 border border-cyan-500 rounded-xl hover:bg-cyan-500 hover:text-black transition">
+View Missions
+</a>
+
+</div>
+
+</section>
+
+<!-- INFO CARDS -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 pb-20">
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+<div class="bg-slate-900/70 backdrop-blur-md border border-cyan-500/20 rounded-3xl p-6 hover:-translate-y-2 transition">
+
+<h2 class="text-2xl font-bold text-cyan-400 mb-4">
+Latest Missions
+</h2>
+
+<p class="text-slate-300 mb-6">
+Discover ongoing space missions and groundbreaking explorations.
+</p>
+
+<a href="missions_exploration.html"
+class="inline-block px-5 py-3 bg-cyan-500 text-black rounded-lg font-semibold">
+Learn More
+</a>
+
+</div>
+
+<div class="bg-slate-900/70 backdrop-blur-md border border-cyan-500/20 rounded-3xl p-6 hover:-translate-y-2 transition">
+
+<h2 class="text-2xl font-bold text-cyan-400 mb-4">
+Astronomy
+</h2>
+
+<p class="text-slate-300 mb-6">
+Understand stars, galaxies, and the vast universe beyond Earth.
+</p>
+
+<a href="astronomy.html"
+class="inline-block px-5 py-3 bg-cyan-500 text-black rounded-lg font-semibold">
+Explore
+</a>
+
+</div>
+
+<div class="bg-slate-900/70 backdrop-blur-md border border-cyan-500/20 rounded-3xl p-6 hover:-translate-y-2 transition">
+
+<h2 class="text-2xl font-bold text-cyan-400 mb-4">
+Astronauts
+</h2>
+
+<p class="text-slate-300 mb-6">
+Meet the humans who travel beyond Earth into space.
+</p>
+
+<a href="astronauts.html"
+class="inline-block px-5 py-3 bg-cyan-500 text-black rounded-lg font-semibold">
+Meet Them
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SOLAR SYSTEM -->
+<section class="pb-20 px-4">
+
+<div class="solar-wrapper">
+
+<div class="solar-system">
+
+<div class="sun"></div>
+
+<div class="orbit mercury-orbit">
+<div class="planet mercury"></div>
+</div>
+
+<div class="orbit venus-orbit">
+<div class="planet venus"></div>
+</div>
+
+<div class="orbit earth-orbit">
+<div class="planet earth"></div>
+</div>
+
+<div class="orbit mars-orbit">
+<div class="planet mars"></div>
+</div>
+
+<div class="orbit jupiter-orbit">
+<div class="planet jupiter"></div>
+</div>
+
+<div class="orbit saturn-orbit">
+<div class="planet saturn"></div>
+</div>
+
+<div class="orbit uranus-orbit">
+<div class="planet uranus"></div>
+</div>
+
+<div class="orbit neptune-orbit">
+<div class="planet neptune"></div>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-slate-900/70 border-t border-cyan-500/20 text-center py-8 text-slate-400">
+© 2026 Space Exploration Project
+</footer>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const mobileMenu = document.getElementById("mobileMenu");
+
+menuBtn.addEventListener("click", () => {
+mobileMenu.classList.toggle("hidden");
+});
+</script>
+
+</body>
+</html>

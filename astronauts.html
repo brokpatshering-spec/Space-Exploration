@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Astronauts & Humans in Space</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+font-family:'Roboto Mono', monospace;
+overflow-x:hidden;
+}
+
+.stars{
+position:fixed;
+inset:0;
+z-index:-1;
+background:
+radial-gradient(circle at 20% 20%, white 1px, transparent 2px),
+radial-gradient(circle at 70% 40%, white 1px, transparent 2px),
+radial-gradient(circle at 40% 80%, white 1px, transparent 2px),
+radial-gradient(circle at 90% 10%, white 1px, transparent 2px);
+background-size:300px 300px;
+opacity:.3;
+}
+
+.fade-up{
+animation:fadeUp .8s ease forwards;
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+</style>
+
+</head>
+
+<body class="bg-[#0B0F19] text-white">
+
+<div class="stars"></div>
+
+<!-- NAVBAR -->
+<nav class="fixed top-0 left-0 w-full z-50 bg-black/80 backdrop-blur-md border-b border-red-500/20">
+
+<div class="max-w-7xl mx-auto px-6">
+
+<div class="flex justify-between items-center h-20">
+
+<a href="index.html"
+class="text-red-500 text-xl md:text-2xl font-bold">
+SPACE EXPLORER
+</a>
+
+<button id="menuBtn"
+class="md:hidden text-red-500 text-3xl">
+☰
+</button>
+
+<ul class="hidden md:flex gap-8">
+
+<li>
+<a href="index.html"
+class="hover:text-red-500 transition">
+Home
+</a>
+</li>
+
+<li>
+<a href="missions_exploration.html"
+class="hover:text-red-500 transition">
+Missions
+</a>
+</li>
+
+<li>
+<a href="astronomy.html"
+class="hover:text-red-500 transition">
+Astronomy
+</a>
+</li>
+
+<li>
+<a href="astronauts.html"
+class="text-red-500">
+Astronauts
+</a>
+</li>
+
+<li>
+<a href="login.html"
+class="hover:text-red-500 transition">
+Login
+</a>
+</li>
+
+</ul>
+
+</div>
+
+<div id="mobileMenu"
+class="hidden md:hidden pb-4">
+
+<div class="flex flex-col gap-4">
+
+<a href="index.html">Home</a>
+<a href="missions_exploration.html">Missions</a>
+<a href="astronomy.html">Astronomy</a>
+<a href="astronauts.html" class="text-red-500">Astronauts</a>
+<a href="login.html">Login</a>
+
+</div>
+
+</div>
+
+</div>
+
+</nav>
+
+<!-- HERO -->
+<section
+class="relative h-[70vh] flex items-center justify-center text-center">
+
+<img
+src="spacehuman.avif"
+alt="Astronaut"
+class="absolute inset-0 w-full h-full object-cover">
+
+<div class="absolute inset-0 bg-black/60"></div>
+
+<div class="relative z-10 px-6">
+
+<h1 class="text-4xl sm:text-5xl md:text-7xl font-bold mb-6">
+Astronauts & Humans in Space
+</h1>
+
+<p class="max-w-3xl mx-auto text-slate-200 text-lg">
+Exploring life beyond Earth through courage, innovation, and scientific discovery.
+</p>
+
+</div>
+
+</section>
+
+<!-- FEATURE SECTION -->
+<section class="max-w-7xl mx-auto px-6 py-20">
+
+<div class="grid lg:grid-cols-2 gap-12 items-center fade-up">
+
+<div>
+
+<img
+src="space1.jpg"
+alt="Life in Space"
+class="rounded-3xl shadow-2xl w-full hover:scale-105 transition duration-500">
+
+</div>
+
+<div>
+
+<h2 class="text-3xl md:text-5xl font-bold mb-6">
+Life Beyond Earth
+</h2>
+
+<p class="text-slate-300 text-lg leading-relaxed">
+Astronauts aboard the International Space Station live and work in microgravity while conducting experiments that advance science and prepare humanity for future missions to the Moon and Mars.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CARDS -->
+<section class="max-w-7xl mx-auto px-6 pb-20">
+
+<h2 class="text-3xl md:text-5xl font-bold text-center mb-12">
+Human Spaceflight
+</h2>
+
+<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+<!-- CARD 1 -->
+<div class="bg-slate-900/70 backdrop-blur-md border border-red-500/20 rounded-3xl overflow-hidden hover:-translate-y-2 transition duration-300">
+
+<img
+src="space2.jpg"
+alt="Training"
+class="h-60 w-full object-cover">
+
+<div class="p-6">
+
+<h3 class="text-2xl font-bold mb-4 text-red-500">
+Training
+</h3>
+
+<p class="text-slate-300">
+Astronauts undergo years of rigorous physical and technical preparation before entering space.
+</p>
+
+</div>
+
+</div>
+
+<!-- CARD 2 -->
+<div class="bg-slate-900/70 backdrop-blur-md border border-red-500/20 rounded-3xl overflow-hidden hover:-translate-y-2 transition duration-300">
+
+<img
+src="space3.jpg"
+alt="Spacewalks"
+class="h-60 w-full object-cover">
+
+<div class="p-6">
+
+<h3 class="text-2xl font-bold mb-4 text-red-500">
+Spacewalks
+</h3>
+
+<p class="text-slate-300">
+Extra-vehicular activities allow astronauts to repair spacecraft and install new technology.
+</p>
+
+</div>
+
+</div>
+
+<!-- CARD 3 -->
+<div class="bg-slate-900/70 backdrop-blur-md border border-red-500/20 rounded-3xl overflow-hidden hover:-translate-y-2 transition duration-300">
+
+<img
+src="space4.jpg"
+alt="Mars"
+class="h-60 w-full object-cover">
+
+<div class="p-6">
+
+<h3 class="text-2xl font-bold mb-4 text-red-500">
+Future Mars Missions
+</h3>
+
+<p class="text-slate-300">
+Future explorers may establish a permanent human presence on Mars.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- QUOTE SECTION -->
+<section class="py-20 bg-black/30">
+
+<div class="max-w-4xl mx-auto text-center px-6">
+
+<h2 class="text-3xl md:text-4xl font-bold mb-8">
+"The Earth is the cradle of humanity, but mankind cannot stay in the cradle forever."
+</h2>
+
+<p class="text-slate-400">
+— Konstantin Tsiolkovsky
+</p>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="border-t border-red-500/20 bg-black/50 text-center py-8 text-slate-400">
+© 2026 Space Exploration Project
+</footer>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const mobileMenu = document.getElementById("mobileMenu");
+
+menuBtn.addEventListener("click", () => {
+mobileMenu.classList.toggle("hidden");
+});
+</script>
+
+</body>
+</html>
